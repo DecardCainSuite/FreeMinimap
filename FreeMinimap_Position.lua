@@ -186,3 +186,21 @@ end
 if EditModeManagerFrame and EditModeManagerFrame.HookScript then
 	EditModeManagerFrame:HookScript("OnHide", soon)
 end
+
+--{ Free UI layout: the minimap in the top-left corner (key FMM:minimap), free position, profile "Free UI" }--
+local LFL = LibStub and LibStub("LibFreeLayout-1.0", true)
+if LFL and LFL.RegisterApplier then
+	LFL:RegisterApplier(addonName, function(layout)
+		local e = layout["FMM:minimap"]
+		if not e then return end
+		if addonTab.profiles then addonTab.profiles:Set("Free UI", addonTab.profiles:Current()) end
+		local pc = addonTab.pc
+		if not pc then return end
+		pc.posMode, pc.posPoint, pc.posX, pc.posY = "free", e.point, e.x, e.y
+		if e.w and e.h then pc.width, pc.height = e.w, e.h end
+		pc.scale = 1
+		if addonTab.ApplyLayout then addonTab.ApplyLayout() end
+		addonTab.ApplyPosition()
+		if addonTab.RefreshOptions then addonTab.RefreshOptions() end
+	end)
+end
