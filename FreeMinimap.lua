@@ -87,10 +87,21 @@ function addonTab.loader:ADDON_LOADED(loadedName)
 		end
 		--{ A new character starts from its FreeMinimap_PC values (shipped defaults / migrated DejaMinimap settings):
 		--  seed its profile BEFORE the library runs, so that perCharacter finds it and leaves it alone. }--
-		local ck = LFP.CharKey()
 		local store = FreeMinimapDB
 		store.profiles = type(store.profiles) == "table" and store.profiles or {}
 		store.profileKeys = type(store.profileKeys) == "table" and store.profileKeys or {}
+		local ck = LFP.CharKey()
+		--{ The realm can stay unknown the whole session on this server: then the key LibFreeProfiles 4 uses (a saved key
+		--  with this name and a realm, else "Name - "). Without it, these characters kept FreeMinimap_PC (03/12). }--
+		if not ck then
+			local name = UnitName and UnitName("player")
+			if type(name) == "string" and name ~= "" then
+				ck = name .. " - "
+				for k in pairs(store.profileKeys) do
+					if type(k) == "string" and k:sub(1, #name + 3) == name .. " - " and #k > #name + 3 then ck = k; break end
+				end
+			end
+		end
 		if ck and (not store.profileKeys[ck] or not store.profiles[store.profileKeys[ck]]) then
 			store.profiles[ck] = store.profiles[ck] or LFP.Copy(legacy)
 			store.profileKeys[ck] = ck

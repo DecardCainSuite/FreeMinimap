@@ -1,5 +1,6 @@
 ## Free Minimap 1.7.1
 
+- Profiles: a character whose realm the game never gives used its own old settings instead of its profile (the Free UI layout did not show); it now uses its profile.
 - Profiles: a character whose realm the game never gives (seen on this server) keeps its own profile; the Free UI layout could land on a profile shared by such characters.
 - **Free UI layout**: the Free UI addon can place the minimap in the top-left corner at the right size (profile "Free UI", free position).
 - **Quest areas on the region map show their objectives**: hover inside an area drawn beyond the real minimap to see the quest and the objectives that are there, as on the minimap.
