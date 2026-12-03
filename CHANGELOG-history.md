@@ -2,6 +2,18 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Minimap 1.7.1
+
+- **Options window**: built like the rest of the suite (LibFreeUI): status cards on top, a side list under them (size and display, position, buttons, region map, real minimap on top, icons and quests, general, profiles); one column, every control aligned.
+- Profiles: a character whose realm the game never gives used its own old settings instead of its profile (the Free UI layout did not show); it now uses its profile.
+- Profiles: a character whose realm the game never gives (seen on this server) keeps its own profile; the Free UI layout could land on a profile shared by such characters.
+- The buttons round the minimap (tracking, calendar, day / night...) could not be clicked: they now sit above the region map, and the coordinates text no longer takes their clicks. `/fmm mouse` tells what takes the mouse under the cursor.
+- **Addon icons** (LibDBIcon) go round the whole rectangle you see, region map included, instead of round the small minimap in its middle. Drag them as before.
+- **Free UI layout**: the region map is switched on with it (the tall minimap column needs it).
+- **Free UI layout**: the Free UI addon can place the minimap in the top-left corner at the right size (profile "Free UI", free position).
+- **Quest areas on the region map show their objectives**: hover inside an area drawn beyond the real minimap to see the quest and the objectives that are there, as on the minimap.
+- **Quest areas look like the real minimap's**: the tracked quest's area has the same pale outline and soft glow, the other areas the same faint line, so the outline runs on seamlessly past the edge of the real minimap.
+
 ## Free Minimap 1.7.0
 
 - **Other addons' icons on the region map**: Questie, RestedXP, TomTom, gatherers… (every addon using HereBeDragons) now show their minimap icons beyond the real minimap, at their true place, with their tooltip and click. Icons that point the way float on the edge of the region map. Option “Icons of other addons” in the Region map tab.
