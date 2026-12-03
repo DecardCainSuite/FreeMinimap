@@ -200,6 +200,8 @@ if LFL and LFL.RegisterApplier then
 		if e.w and e.h then pc.width, pc.height = e.w, e.h end
 		pc.scale = 1
 		if addonTab.ApplyLayout then addonTab.ApplyLayout() end
+		--{ the tall column of the layout needs the region map (the round minimap alone leaves it empty) }--
+		if not pc.regionEnabled and addonTab.SetRegion then addonTab.SetRegion(true) end
 		addonTab.ApplyPosition()
 		if addonTab.RefreshOptions then addonTab.RefreshOptions() end
 	end)
