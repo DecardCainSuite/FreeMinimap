@@ -1,5 +1,6 @@
 ## Free Minimap 1.7.1
 
+- **Options window**: built like the rest of the suite (LibFreeUI): status cards on top, a side list under them (size and display, position, buttons, region map, real minimap on top, icons and quests, general, profiles); one column, every control aligned.
 - Profiles: a character whose realm the game never gives used its own old settings instead of its profile (the Free UI layout did not show); it now uses its profile.
 - Profiles: a character whose realm the game never gives (seen on this server) keeps its own profile; the Free UI layout could land on a profile shared by such characters.
 - The buttons round the minimap (tracking, calendar, day / night...) could not be clicked: they now sit above the region map, and the coordinates text no longer takes their clicks. `/fmm mouse` tells what takes the mouse under the cursor.
