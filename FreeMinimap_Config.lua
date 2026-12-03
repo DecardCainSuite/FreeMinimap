@@ -872,6 +872,25 @@ SlashCmdList["FREEMINIMAP"] = function(msg)
         if ns.PinsDebug then ns.PinsDebug() end
         return
     end
+    if msg == "mouse" then
+        -- what takes the mouse under the cursor, 3 s from now (time to put the cursor on a button)
+        print("|cffff8a3dFree Minimap|r: put the cursor on the button, the answer comes in 3 seconds.")
+        C_Timer.After(3, function()
+            local list = (GetMouseFoci and GetMouseFoci()) or { GetMouseFocus and GetMouseFocus() }
+            if #list == 0 then print("|cffff8a3dFree Minimap|r: nothing takes the mouse there.") end
+            for _, f in ipairs(list) do
+                local chain, x = {}, f
+                for _ = 1, 4 do
+                    if not x then break end
+                    chain[#chain + 1] = string.format("%s [%s %s]", tostring(x.GetName and x:GetName() or x.GetDebugName and x:GetDebugName() or "?"),
+                        tostring(x.GetFrameStrata and x:GetFrameStrata()), tostring(x.GetFrameLevel and x:GetFrameLevel()))
+                    x = x.GetParent and x:GetParent()
+                end
+                print("|cffff8a3dFree Minimap|r: " .. table.concat(chain, " < "))
+            end
+        end)
+        return
+    end
     if msg == "region" or msg == "r" then
         ns.SetRegion(not pc.regionEnabled)
     elseif msg:sub(1, 4) == "axes" then

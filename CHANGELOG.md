@@ -2,6 +2,7 @@
 
 - Profiles: a character whose realm the game never gives used its own old settings instead of its profile (the Free UI layout did not show); it now uses its profile.
 - Profiles: a character whose realm the game never gives (seen on this server) keeps its own profile; the Free UI layout could land on a profile shared by such characters.
+- The buttons round the minimap (tracking, calendar, day / night...) could not be clicked over the region map: they now sit above it. `/fmm mouse` tells what takes the mouse under the cursor.
 - **Addon icons** (LibDBIcon) go round the whole rectangle you see, region map included, instead of round the small minimap in its middle. Drag them as before.
 - **Free UI layout**: the region map is switched on with it (the tall minimap column needs it).
 - **Free UI layout**: the Free UI addon can place the minimap in the top-left corner at the right size (profile "Free UI", free position).

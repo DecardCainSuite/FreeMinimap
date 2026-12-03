@@ -20,7 +20,7 @@ local clip = addonTab.clip
 --{ The window the elements are placed in: same rectangle as the minimap window, not clipped (buttons may stick out). }--
 local holder = CreateFrame("Frame", "FreeMinimapButtons", MinimapCluster)
 holder:SetAllPoints(clip)
-holder:SetFrameStrata("HIGH")
+holder:SetFrameStrata("DIALOG") --{ above everything of the minimap window (HIGH): region map, pins, quest icons }--
 holder:SetFrameLevel(30)
 holder:EnableMouse(false)
 addonTab.buttonHolder = holder
@@ -227,6 +227,9 @@ local function placeOne(el)
 	f:ClearAllPoints()
 	--{ offsets are in the window's pixels whatever the element's own size }--
 	f:SetPoint(c.point, holder, c.point, c.x / s, c.y / s)
+	--{ the holder's strata too: an element with a strata of its own (from the game's XML) stayed under the region map's
+	--  mouse area, drawn but not clickable (03/12) }--
+	if f.SetFrameStrata then f:SetFrameStrata(holder:GetFrameStrata()) end
 	if f.SetFrameLevel then f:SetFrameLevel(holder:GetFrameLevel() + 2) end
 	if el.key == "zoom" and type(Minimap.ZoomOut) == "table" then
 		local o = Minimap.ZoomOut
