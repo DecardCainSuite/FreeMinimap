@@ -183,8 +183,13 @@ end
 local function hookFrame(f)
 	if hooked[f] then return end
 	hooked[f] = true
-	if f.HookScript then
+	--{ an OnEnter script turns the mouse on for the frame: only for frames that already take it. The coordinates text
+	--  took the clicks meant for the buttons under it at the top (/fmm mouse, 03/12). }--
+	local takesMouse = (f.IsMouseEnabled and f:IsMouseEnabled()) or (f.IsMouseMotionEnabled and f:IsMouseMotionEnabled())
+	if f.HookScript and takesMouse then
 		pcall(f.HookScript, f, "OnEnter", onEnter)
+	end
+	if f.HookScript then
 		pcall(f.HookScript, f, "OnShow", soon) --{ the game re-anchors some of them when they show }--
 	end
 	if type(f.Button) == "table" and f.Button.HookScript then pcall(f.Button.HookScript, f.Button, "OnEnter", onEnter) end

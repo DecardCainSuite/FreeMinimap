@@ -146,6 +146,7 @@ end
 addonTab.coordsFrame = CreateFrame("Frame", "FreeMinimapCoords", addonTab.overlay)
 addonTab.coordsFrame:SetSize(110, 18)
 addonTab.coordsFrame:EnableMouse(false)
+if addonTab.coordsFrame.SetMouseMotionEnabled then addonTab.coordsFrame:SetMouseMotionEnabled(false) end
 local coordFS = addonTab.coordsFrame:CreateFontString(nil, "OVERLAY", "GameTooltipText")
 	coordFS:SetTextColor(1, 1, 1)
 	coordFS:SetPoint("CENTER")
