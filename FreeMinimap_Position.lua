@@ -206,3 +206,7 @@ if LFL and LFL.RegisterApplier then
 		if addonTab.RefreshOptions then addonTab.RefreshOptions() end
 	end)
 end
+
+-- LibFreeLayout 3: this addon's move mode joins the global unlock (Free Hub › Unlock all, /fhub unlock)
+do local LFL = LibStub and LibStub("LibFreeLayout-1.0", true)
+    if LFL and LFL.RegisterUnlock then LFL:RegisterUnlock("FreeMinimap", function(on) addonTab.SetUnlocked(on) end, function() return addonTab.IsUnlocked() end) end end
