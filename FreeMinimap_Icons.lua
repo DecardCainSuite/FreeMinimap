@@ -30,6 +30,7 @@ end
 local function Place(button)
 	local clip = addonTab.clip
 	if busy or not clip or not button.SetPoint then return end
+	if addonTab.BagTakes and addonTab.BagTakes(button) then return end   --{ in the button bag (FreeMinimap_Bag.lua) }--
 	local w, h = clip:GetWidth(), clip:GetHeight()
 	if not w or w < 2 * INSET or h < 2 * INSET then return end
 	local x, y = addonTab.IconSpot(Angle(button), w / 2 - INSET, h / 2 - INSET)
@@ -54,7 +55,9 @@ function addonTab.PlaceAddonIcons()
 	for _, b in pairs(Icon.objects or {}) do
 		if hooked[b] then Place(b) else Hook(b) end
 	end
+	if addonTab.LayoutBag then addonTab.LayoutBag() end
 end
+addonTab.PlaceAddonIcon = Place
 
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_LOGIN")

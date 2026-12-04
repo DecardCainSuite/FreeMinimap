@@ -35,6 +35,10 @@ if not addonTab.character then
 		overlayCal = 1,       --{ fine calibration of the overlay size if it does not line up with the map
 		regionQuests = true,  --{ the quest log's quests and their areas drawn on the region map
 		regionPins = true,    --{ other addons' minimap icons (Questie, RestedXP, TomTom…) also drawn on the region map
+		buttonBag = false,    --{ addon icons (LibDBIcon) gathered in a bag button instead of round the rectangle
+		bagCorner = "BOTTOMLEFT", --{ corner of the rectangle where the bag button sits
+		bagKeepFree = true,  --{ the Free suite's own icons stay round the rectangle
+		bagColumns = 6,      --{ icons per row in the bag
 	}
 end
 

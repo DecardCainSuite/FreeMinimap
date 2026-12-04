@@ -30,7 +30,8 @@ end
 
 -- ------------------------------------------------------------ defaults (reset)
 local RESET_KEYS = { "posMode", "width", "height", "scale", "buttonScale", "zoom", "regionEnabled", "regionZoom", "regionOverlay",
-                     "overlayRound", "overlayCal", "regionSource", "tileScale", "axisOverride", "regionPins", "regionQuests" }
+                     "overlayRound", "overlayCal", "regionSource", "tileScale", "axisOverride", "regionPins", "regionQuests",
+                     "buttonBag", "bagKeepFree", "bagCorner", "bagColumns" }
 function ns.ResetDefaults()
     local d, pc = ns.character, ns.pc
     if not (d and pc) then return end
@@ -197,6 +198,14 @@ local function Build()
     c:Section("Icons of other addons")
     c:Switch("Icons of other addons", function() return Cfg().regionPins ~= false end, function(v) Set("regionPins", v and true or false) end)
     c:Hint("Questie, RestedXP, TomTom, gatherers… also show their icons on the region map, beyond the real minimap, with their tooltips (RestedXP: the next steps too). Icons that point the way float on the edge of the region map.")
+    c:Section("Button bag")
+    local function bagSet(field) return function(v) Set(field, v); if ns.PlaceAddonIcons then ns.PlaceAddonIcons() end end end
+    c:Switch("Gather addon icons in a bag", function() return Cfg().buttonBag == true end, bagSet("buttonBag"))
+    c:Hint("The addon icons (LibDBIcon) leave the edge of the minimap and go into a panel opened by one bag button in a corner. Left click on the bag: open / close; right click: these options.")
+    c:Switch("Keep the Free suite's icons outside", function() return Cfg().bagKeepFree ~= false end, bagSet("bagKeepFree"))
+    c:Choice("Bag corner", { { "TOPLEFT", "Top left" }, { "TOPRIGHT", "Top right" }, { "BOTTOMLEFT", "Bottom left" }, { "BOTTOMRIGHT", "Bottom right" } },
+        function() return Cfg().bagCorner or "BOTTOMLEFT" end, bagSet("bagCorner"))
+    c:Slider("Icons per row", function() return Cfg().bagColumns or 6 end, bagSet("bagColumns"), { lo = 1, hi = 12, step = 1 })
     c:Section("Quests")
     c:Switch("Quests of the log", function() return Cfg().regionQuests ~= false end, function(v) Set("regionQuests", v and true or false) end)
     c:Hint("Your quests and their areas on the whole region map, as on the world map (the real minimap shows only those within its own radius). Click a quest to track it.")
