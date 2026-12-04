@@ -16,7 +16,7 @@ local bag, panel, count
 local laying = false
 
 local function PC() return addonTab.pc or {} end
-local function On() return PC().buttonBag == true end
+local function On() return PC().buttonBag ~= false end   -- 1.8.0: on unless switched off
 
 local function NameOf(button)
 	local n = button.name or (button.GetName and button:GetName()) or ""
@@ -34,7 +34,7 @@ end
 --{ does the bag hold this icon? (FreeMinimap_Icons.lua skips it then) }--
 function addonTab.BagTakes(button)
 	if not On() then return false end
-	if PC().bagKeepFree ~= false and IsFree(button) then return false end
+	if PC().bagKeepFree == true and IsFree(button) then return false end   -- Free Hub goes in the bag too
 	return true
 end
 

@@ -200,9 +200,9 @@ local function Build()
     c:Hint("Questie, RestedXP, TomTom, gatherers… also show their icons on the region map, beyond the real minimap, with their tooltips (RestedXP: the next steps too). Icons that point the way float on the edge of the region map.")
     c:Section("Button bag")
     local function bagSet(field) return function(v) Set(field, v); if ns.PlaceAddonIcons then ns.PlaceAddonIcons() end end end
-    c:Switch("Gather addon icons in a bag", function() return Cfg().buttonBag == true end, bagSet("buttonBag"))
+    c:Switch("Gather addon icons in a bag", function() return Cfg().buttonBag ~= false end, bagSet("buttonBag"))
     c:Hint("The addon icons (LibDBIcon) leave the edge of the minimap and go into a panel opened by one bag button in a corner. Left click on the bag: open / close; right click: these options.")
-    c:Switch("Keep the Free suite's icons outside", function() return Cfg().bagKeepFree ~= false end, bagSet("bagKeepFree"))
+    c:Switch("Keep the Free suite's icons outside", function() return Cfg().bagKeepFree == true end, bagSet("bagKeepFree"))
     c:Choice("Bag corner", { { "TOPLEFT", "Top left" }, { "TOPRIGHT", "Top right" }, { "BOTTOMLEFT", "Bottom left" }, { "BOTTOMRIGHT", "Bottom right" } },
         function() return Cfg().bagCorner or "BOTTOMLEFT" end, bagSet("bagCorner"))
     c:Slider("Icons per row", function() return Cfg().bagColumns or 6 end, bagSet("bagColumns"), { lo = 1, hi = 12, step = 1 })

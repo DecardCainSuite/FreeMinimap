@@ -1,6 +1,6 @@
 ## Free Minimap 1.8.0
 
-- **Button bag** (Region map › Icons and quests): gather the addon icons (LibDBIcon) in a panel opened by one bag button in a corner of the minimap, with how many it holds. Left click opens / closes it, right click opens the options. Choose the corner and the icons per row; the Free suite's own icons can stay outside.
+- **Button bag** (Region map › Icons and quests): gather the addon icons (LibDBIcon) in a panel opened by one bag button in a corner of the minimap, with how many it holds, Free Hub's included. On by default. Left click opens / closes it, right click opens the options. Choose the corner and the icons per row; the Free suite's own icons can stay outside.
 
 ## Free Minimap 1.7.1
 
