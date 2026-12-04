@@ -98,12 +98,22 @@ function addonTab.loader:ADDON_LOADED(loadedName)
 		--{ The realm can stay unknown the whole session on this server: then the key LibFreeProfiles 4 uses (a saved key
 		--  with this name and a realm, else "Name - "). Without it, these characters kept FreeMinimap_PC (03/12). }--
 		if not ck then
-			local name = UnitName and UnitName("player")
+			local name = (LFP.FullName and LFP.FullName()) or (UnitName and UnitName("player"))
 			if type(name) == "string" and name ~= "" then
 				ck = name .. " - "
 				for k in pairs(store.profileKeys) do
 					if type(k) == "string" and k:sub(1, #name + 3) == name .. " - " and #k > #name + 3 then ck = k; break end
 				end
+			end
+		end
+		--{ 05/12: keys by full name (LibFreeProfiles 5): a character with no full-name key keeps the profile of its old
+		--  first-name key before anything is made from the old per-character settings }--
+		if ck and (not store.profileKeys[ck] or not store.profiles[store.profileKeys[ck]]) and LFP.OldKeys and LFP.FullName then
+			local realm = GetRealmName and GetRealmName()
+			if realm == "" then realm = nil end
+			for _, ok in ipairs(LFP.OldKeys(LFP.FullName() or "?", UnitName and UnitName("player"), realm)) do
+				local old = ok ~= ck and store.profileKeys[ok]
+				if old and store.profiles[old] then store.profileKeys[ck] = old; break end
 			end
 		end
 		if ck and (not store.profileKeys[ck] or not store.profiles[store.profileKeys[ck]]) then
