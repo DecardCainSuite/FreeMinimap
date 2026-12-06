@@ -513,7 +513,8 @@ function addonTab.PinsUpdate(mapID, x, y, ppy, cw, ch)
 				if not out then
 					if c.float then Suppress(c.src, data) end
 					b:ClearAllPoints()
-					b:SetPoint("CENTER", layer, "CENTER", sx / c.scale, sy / c.scale)
+					local sc = (c.scale and c.scale ~= 0) and c.scale or 1   --{ never divide by a zero scale }--
+					b:SetPoint("CENTER", layer, "CENTER", sx / sc, sy / sc)
 					placed = true
 				end
 			end

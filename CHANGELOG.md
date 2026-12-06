@@ -1,5 +1,10 @@
 ## Free Minimap 1.8.0
 
+- **Minimap rotation**: when the region map turns the game's rotating minimap off, it is given back even after a /reload (it was kept only until the next reload).
+- **Region map in combat**: turning it on or off during a fight is applied when the fight ends (the minimap's mouse and mask cannot change in combat).
+- **Lighter**: the region map looks up your zone when you change zone instead of on every redraw.
+- **Edit Mode button**: says to open Edit Mode from the game menu (calling it from the addon could break the game's own frames).
+- **Safer load**: a missing game function or a zero scale can no longer stop the addon or misplace its icons.
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
 - **Windows in combat**: the options window closes when a fight starts and opens again when it ends (open in a fight, it could not be closed and Escape only emptied it).
 - **Unlock all**: this addon's move mode now also opens and closes with Free Hub's "Unlock all frames" button (or /free unlock, /free lock); its own unlock stays as before.

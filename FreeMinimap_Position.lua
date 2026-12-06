@@ -34,8 +34,8 @@ end
 
 --{ Current rectangle of the minimap window in UIParent pixels }--
 local function clusterRect()
-	local l, b, w, h = MinimapCluster:GetRect()
-	if not l then return end
+	local ok, l, b, w, h = pcall(MinimapCluster.GetRect, MinimapCluster)
+	if not ok or not l then return end
 	local k = ratio()
 	return l * k, b * k, (l + w) * k, (b + h) * k
 end

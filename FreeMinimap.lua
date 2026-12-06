@@ -425,8 +425,11 @@ function addonTab.loader:EDIT_MODE_LAYOUTS_UPDATED()
 	FMM_Square_Timer()
 end
 
-hooksecurefunc(EditModeSystemSettingsDialog, "OnSettingValueChanged", function() FMM_Square() end)
-hooksecurefunc("Minimap_Update", PlayNice)
+--{ guarded: a missing function must not stop the whole file from loading }--
+if EditModeSystemSettingsDialog and EditModeSystemSettingsDialog.OnSettingValueChanged then
+	hooksecurefunc(EditModeSystemSettingsDialog, "OnSettingValueChanged", function() FMM_Square() end)
+end
+if Minimap_Update then hooksecurefunc("Minimap_Update", PlayNice) end
 
 --{ Alt+Z / Alt+W hides UIParent: nothing was laid out meanwhile (see FMM_Square). When it comes back, re-apply the layout
 --  now, on the next frame and 0.1 s later (the game re-anchors its own frames during OnShow), then re-sync the region map. }--

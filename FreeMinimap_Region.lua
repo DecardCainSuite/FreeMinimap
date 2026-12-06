@@ -287,13 +287,30 @@ local function Pins(id, x, y, ppy)
 	end
 end
 
+--{ 06/12: the player's map is looked up on zone events, not on every layout pass (hot path) }--
+local cachedMap, mapDirty = nil, true
+do
+	local zf = CreateFrame("Frame")
+	for _, e in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "NEW_WMO_CHUNK" }) do
+		pcall(zf.RegisterEvent, zf, e)
+	end
+	zf:SetScript("OnEvent", function() mapDirty = true end)
+end
+local function PlayerMap()
+	if mapDirty or not cachedMap then
+		cachedMap = C_Map.GetBestMapForUnit("player")
+		mapDirty = cachedMap == nil
+	end
+	return cachedMap
+end
+
 local function Layout()
 	local pc = addonTab.pc
 	if not pc then return end
 	if not CanLayout() then return end --{ UIParent / clip hidden: sizes are not reliable, wait for OnShow }--
 	local z = math.max(tonumber(pc.regionZoom) or 1, 0.01)
 
-	local best = C_Map.GetBestMapForUnit("player")
+	local best = PlayerMap()
 	if not best then
 		msg:SetText("No map")
 		marker:Hide()
@@ -460,10 +477,22 @@ Minimap:HookScript("OnSizeChanged", function() addonTab.RegionResync() end)
 Minimap:HookScript("OnShow", function() addonTab.RegionResync() end)
 hooksecurefunc(Minimap, "SetZoom", function() addonTab.RegionResync() end)
 
-local savedRotate
+--{ 06/12: the rotate setting we turned off is kept in the profile, so a /reload still gives it back }--
+local regionWait
 function addonTab.ApplyRegionState()
 	local pc = addonTab.pc
 	if not pc then return end
+	if InCombatLockdown() then   --{ minimap mouse / mask / CVar: after the fight }--
+		if not regionWait then
+			regionWait = CreateFrame("Frame")
+			regionWait:SetScript("OnEvent", function(w)
+				w:UnregisterEvent("PLAYER_REGEN_ENABLED")
+				addonTab.ApplyRegionState()
+			end)
+		end
+		regionWait:RegisterEvent("PLAYER_REGEN_ENABLED")
+		return
+	end
 	local on = pc.regionEnabled and true or false
 	R:SetShown(on)
 
@@ -475,7 +504,7 @@ function addonTab.ApplyRegionState()
 		Minimap:SetMaskTexture(pc.overlayRound and "Interface\\CharacterFrame\\TempPortraitAlphaMask" or "Interface\\ChatFrame\\ChatFrameBackground")
 		--{ the map art is drawn north-up, so the minimap must not rotate }--
 		if GetCVar("rotateMinimap") == "1" then
-			savedRotate = "1"
+			pc.savedRotate = "1"
 			SetCVar("rotateMinimap", "0")
 		end
 	elseif on then
@@ -488,9 +517,9 @@ function addonTab.ApplyRegionState()
 		Minimap:EnableMouse(true)
 		Minimap:EnableMouseWheel(true)
 		Minimap:SetMaskTexture("Interface\\ChatFrame\\ChatFrameBackground")
-		if savedRotate then
-			SetCVar("rotateMinimap", savedRotate)
-			savedRotate = nil
+		if pc.savedRotate then
+			SetCVar("rotateMinimap", pc.savedRotate)
+			pc.savedRotate = nil
 		end
 	end
 	if on then addonTab.RegionResync() end
