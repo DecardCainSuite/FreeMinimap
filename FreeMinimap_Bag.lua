@@ -111,6 +111,8 @@ local function Release(button)
 	end
 	SetLayer(button, "MEDIUM", 8)   --{ LibDBIcon's own layer }--
 	if addonTab.PlaceAddonIcon then addonTab.PlaceAddonIcon(button) end
+	--{ back on the Minimap: its own "show on mouseover" fade again }--
+	if button.showOnMouseover and button.fadeOut then button.fadeOut:Play() end
 end
 
 local CORNERS = {
@@ -251,6 +253,18 @@ function addonTab.LayoutBag()
 			local r, c = math.floor((i - 1) / cols), (i - 1) % cols
 			b:ClearAllPoints()
 			b:SetPoint("TOPLEFT", panel, "TOPLEFT", PAD + c * (SIZE + GAP), -PAD - r * (SIZE + GAP))
+			--{ 06/12: LibDBIcon fades "show on mouseover" icons to alpha 0 when the mouse leaves the Minimap (an
+			--  animation that ends at 0): in the bag the mouse is never on the Minimap, so those icons stayed
+			--  invisible. While the bag holds an icon its fade is stopped; Release gives it back }--
+			if b.fadeOut then
+				b.fadeOut:Stop()
+				if not b.__fmmNoFade then
+					b.__fmmNoFade = true
+					hooksecurefunc(b.fadeOut, "Play", function(ag)
+						if home[b] then ag:Stop(); b:SetAlpha(1) end
+					end)
+				end
+			end
 			if b.SetAlpha then b:SetAlpha(1) end
 			-- if b.Show then b:Show() end   --{ no: it showed again the icons Free Hub had hidden (grouped under its own) }--
 		end
