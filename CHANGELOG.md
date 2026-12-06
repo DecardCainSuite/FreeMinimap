@@ -8,7 +8,7 @@
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
 - **Windows in combat**: the options window closes when a fight starts and opens again when it ends (open in a fight, it could not be closed and Escape only emptied it).
 - **Unlock all**: this addon's move mode now also opens and closes with Free Hub's "Unlock all frames" button (or /free unlock, /free lock); its own unlock stays as before.
-- **Button bag** (Region map › Icons and quests): gather the addon icons (LibDBIcon) in a panel opened by one bag button in a corner of the minimap, with how many it holds, Free Hub's included. On by default. Left click opens / closes it, right click opens the options. Choose the corner and the icons per row; the Free suite's own icons can stay outside.
+- **Button bag** (Region map › Icons and quests): gather every addon icon in a panel opened by one bag button in a corner of the minimap, with how many it holds: LibDBIcon icons and hand-made minimap buttons alike. The Free suite's icons go in too: one Free Hub icon when Free Hub groups them, each one otherwise. On by default. Left click opens / closes it, right click opens the options. Choose the corner and the icons per row.
 
 ## Free Minimap 1.7.1
 

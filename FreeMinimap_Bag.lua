@@ -28,21 +28,88 @@ local function IsFree(button)
 end
 
 local function Hidden(button)
-	return (button.db and button.db.hide) and true or false
+	-- return (button.db and button.db.hide) and true or false
+	--{ also an icon its addon hid (LibDBIcon's Hide, or a plain Hide). Free Hub hides the Free addons' icons when it groups
+	--  them under its own (its "hide child buttons" option): the bag then holds Free Hub's icon only; option off, each one. }--
+	if button.db and button.db.hide then return true end
+	return not (button.IsShown and button:IsShown())
 end
 
 --{ does the bag hold this icon? (FreeMinimap_Icons.lua skips it then) }--
 function addonTab.BagTakes(button)
 	if not On() then return false end
-	if PC().bagKeepFree == true and IsFree(button) then return false end   -- Free Hub goes in the bag too
+	-- if PC().bagKeepFree == true and IsFree(button) then return false end   -- Free Hub goes in the bag too
+	--{ Thibault, 06/12: every icon goes in the bag, the Free suite's too (grouped or not by Free Hub's option). }--
 	return true
+end
+
+--{ ------------------------------------------------------------ other minimap buttons (not LibDBIcon) }--
+--{ Some addons make their own minimap button by hand. Found among the children of Minimap, MinimapBackdrop and
+--  MinimapCluster: a named, clickable, icon-sized frame that is not the game's (secure name), not protected, not a
+--  numbered map pin and not a known pin family. Their anchors, strata and level are kept to give them back. }--
+local extra = setmetatable({}, { __mode = "k" })   -- frame -> true: a hand-made addon button the bag holds
+local saved = setmetatable({}, { __mode = "k" })   -- frame -> { points, strata, level } before the bag took it
+local SKIP = { "^FreeMinimap", "^LibDBIcon10_", "^MinimapButtonButton", "^HandyNotes", "^TomTom", "^HereBeDragons",
+	"^Questie", "^GatherMate", "^Routes", "^[Pp]in" }
+
+local function LooksLikeButton(f)
+	if type(f) ~= "table" or not f.IsObjectType or not f:IsObjectType("Frame") then return false end
+	local name = f.GetName and f:GetName()
+	if type(name) ~= "string" or name == "" then return false end
+	if issecurevariable and issecurevariable(_G, name) then return false end   --{ the game's own frames }--
+	if f.IsProtected and f:IsProtected() then return false end
+	if name:match("%d$") then return false end                                --{ map pins are numbered }--
+	for _, p in ipairs(SKIP) do if name:match(p) then return false end end
+	local clickable = f:IsObjectType("Button")
+	if not clickable and f.GetScript then
+		clickable = (f:GetScript("OnClick") or f:GetScript("OnMouseUp") or f:GetScript("OnMouseDown")) and true or false
+	end
+	if not clickable then return false end
+	local w, h = f:GetSize()
+	return (w or 0) >= 16 and (h or 0) >= 16 and w <= 48 and h <= 48
+end
+
+local function ScanOthers()
+	local new = {}
+	for _, parent in ipairs({ Minimap, MinimapBackdrop, MinimapCluster }) do
+		if type(parent) == "table" and parent.GetChildren then
+			for _, f in ipairs({ parent:GetChildren() }) do
+				if not extra[f] and LooksLikeButton(f) then extra[f] = true; new[#new + 1] = f end
+			end
+		end
+	end
+	return new
+end
+addonTab.BagExtra = extra
+
+--{ 1.8.1: LibDBIcon locks its icons at MEDIUM / level 8 (SetFixedFrameStrata / SetFixedFrameLevel): our SetFrameStrata
+--  and SetFrameLevel were ignored, the icons stayed under the panel's opaque background (empty panel). Unlock, set, lock. }--
+local function SetLayer(b, strata, level)
+	local fixed = not extra[b]   --{ LibDBIcon's icons are locked; hand-made buttons: leave their lock as it is }--
+	if fixed and b.SetFixedFrameStrata then pcall(b.SetFixedFrameStrata, b, false) end
+	if fixed and b.SetFixedFrameLevel then pcall(b.SetFixedFrameLevel, b, false) end
+	if strata and b.SetFrameStrata then pcall(b.SetFrameStrata, b, strata) end
+	if level and b.SetFrameLevel then pcall(b.SetFrameLevel, b, level) end
+	if fixed and b.SetFixedFrameStrata then pcall(b.SetFixedFrameStrata, b, true) end
+	if fixed and b.SetFixedFrameLevel then pcall(b.SetFixedFrameLevel, b, true) end
 end
 
 local function Release(button)
 	local parent = home[button]
 	home[button] = nil
 	if parent and button.SetParent then pcall(button.SetParent, button, parent) end
-	if button.SetFrameStrata then pcall(button.SetFrameStrata, button, "MEDIUM") end
+	-- if button.SetFrameStrata then pcall(button.SetFrameStrata, button, "MEDIUM") end
+	local s = saved[button]
+	if s then   --{ hand-made button: its own anchors and layer back }--
+		saved[button] = nil
+		SetLayer(button, s.strata, s.level)
+		pcall(function()
+			button:ClearAllPoints()
+			for _, p in ipairs(s.points) do button:SetPoint(unpack(p)) end
+		end)
+		return
+	end
+	SetLayer(button, "MEDIUM", 8)   --{ LibDBIcon's own layer }--
 	if addonTab.PlaceAddonIcon then addonTab.PlaceAddonIcon(button) end
 end
 
@@ -58,7 +125,11 @@ local function Build()
 	if bag or not addonTab.clip then return end
 	bag = CreateFrame("Button", "FreeMinimapButtonBag", addonTab.clip)
 	bag:SetSize(24, 24)
-	bag:SetFrameStrata("HIGH")
+	-- bag:SetFrameStrata("HIGH")
+	--{ 1.8.1: at HIGH it sat under the real minimap (10), the pins (12) and the region overlay (20): it looked transparent.
+	--  Same layer as the buttons around the map (FreeMinimap_Buttons.lua: DIALOG 30), just above them. }--
+	bag:SetFrameStrata("DIALOG")
+	bag:SetFrameLevel(40)
 	bag:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	local bg = bag:CreateTexture(nil, "BACKGROUND")
 	bg:SetAllPoints(); bg:SetColorTexture(0.07, 0.074, 0.085, 0.85)
@@ -77,7 +148,8 @@ local function Build()
 	count:SetTextColor(ACCENT[1], ACCENT[2], ACCENT[3])
 
 	panel = CreateFrame("Frame", "FreeMinimapButtonBagPanel", bag)
-	panel:SetFrameStrata("HIGH")
+	-- panel:SetFrameStrata("HIGH")
+	panel:SetFrameStrata("DIALOG")
 	panel:SetFrameLevel(bag:GetFrameLevel() + 5)
 	panel:Hide()
 	local pbg = panel:CreateTexture(nil, "BACKGROUND")
@@ -116,6 +188,9 @@ function addonTab.BagContents()
 	if not Icon then return list end
 	for _, b in pairs(Icon.objects or {}) do
 		if type(b) == "table" and addonTab.BagTakes(b) and not Hidden(b) then list[#list + 1] = b end
+	end
+	for b in pairs(extra) do
+		if not Hidden(b) then list[#list + 1] = b end
 	end
 	table.sort(list, function(a, b) return NameOf(a):lower() < NameOf(b):lower() end)
 	return list
@@ -161,15 +236,23 @@ function addonTab.LayoutBag()
 		panel:SetPoint(corner.open, bag, corner.at, 0, corner.y * 4)
 		panel.empty:SetShown(#list == 0)
 		for i, b in ipairs(list) do
-			if not home[b] then home[b] = b:GetParent() or Minimap end
+			if not home[b] then
+				home[b] = b:GetParent() or Minimap
+				if extra[b] then
+					local pts = {}
+					for k = 1, (b:GetNumPoints() or 0) do pts[k] = { b:GetPoint(k) } end
+					saved[b] = { points = pts, strata = b:GetFrameStrata(), level = b:GetFrameLevel() }
+				end
+			end
 			if b:GetParent() ~= panel then b:SetParent(panel) end
-			b:SetFrameStrata("HIGH")
-			b:SetFrameLevel(panel:GetFrameLevel() + 2)
+			-- b:SetFrameStrata("HIGH")
+			-- b:SetFrameLevel(panel:GetFrameLevel() + 2)
+			SetLayer(b, "DIALOG", panel:GetFrameLevel() + 2)   --{ above the panel's background (1.8.1) }--
 			local r, c = math.floor((i - 1) / cols), (i - 1) % cols
 			b:ClearAllPoints()
 			b:SetPoint("TOPLEFT", panel, "TOPLEFT", PAD + c * (SIZE + GAP), -PAD - r * (SIZE + GAP))
 			if b.SetAlpha then b:SetAlpha(1) end
-			if b.Show then b:Show() end
+			-- if b.Show then b:Show() end   --{ no: it showed again the icons Free Hub had hidden (grouped under its own) }--
 		end
 	end)
 	laying = false
@@ -184,6 +267,20 @@ local function Hook(button)
 			if not laying and home[self] then C_Timer.After(0, addonTab.LayoutBag) end
 		end)
 	end
+	--{ an addon shows / hides its icon (Free Hub grouping on / off, an addon's own "minimap button" option) }--
+	if button.HookScript then
+		local function again() if not laying then C_Timer.After(0, addonTab.LayoutBag) end end
+		pcall(button.HookScript, button, "OnShow", again)
+		pcall(button.HookScript, button, "OnHide", again)
+	end
+end
+
+--{ hand-made buttons appear when their addon loads, sometimes later: look again now and then }--
+local function Rescan()
+	if not On() then return end
+	local new = ScanOthers()
+	for _, b in ipairs(new) do Hook(b) end
+	if #new > 0 then addonTab.LayoutBag() end
 end
 
 local f = CreateFrame("Frame")
@@ -199,6 +296,7 @@ f:SetScript("OnEvent", function()
 			end)
 		end
 	end
-	C_Timer.After(1.2, addonTab.LayoutBag)
-	C_Timer.After(5.2, addonTab.LayoutBag)
+	C_Timer.After(1.2, function() Rescan(); addonTab.LayoutBag() end)
+	C_Timer.After(5.2, function() Rescan(); addonTab.LayoutBag() end)
+	C_Timer.NewTicker(10, Rescan)
 end)
