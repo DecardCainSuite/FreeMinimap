@@ -98,9 +98,12 @@ local function Build()
     local unlock = c:ButtonRow("Move", {
         { "Unlock", function() if ns.SetUnlocked then ns.SetUnlocked(not ns.IsUnlocked()) end; kit:Refresh() end, true, 110 },
         { "Edit Mode", function()
-            if EditModeManagerFrame then
-                if ShowUIPanel then ShowUIPanel(EditModeManagerFrame) else EditModeManagerFrame:Show() end
-            end
+            -- 06/12 (ElvUI / EllesmereUI): opening Edit Mode from addon code runs its code tainted; tell the
+            -- player where to open it instead
+            -- if EditModeManagerFrame then
+            --     if ShowUIPanel then ShowUIPanel(EditModeManagerFrame) else EditModeManagerFrame:Show() end
+            -- end
+            print("|cffff8a3dFree Minimap|r: open Edit Mode from the game menu (Escape > Edit Mode).")
         end, false, 110 } })
     local posHint = c:Hint(" ")
     kit:OnRefresh(function()
