@@ -506,7 +506,7 @@ function addonTab.ApplyRegionState()
 			Minimap:SetMaskTexture(pc.overlayRound and "Interface\\CharacterFrame\\TempPortraitAlphaMask" or "Interface\\ChatFrame\\ChatFrameBackground")
 		end
 		--{ the map art is drawn north-up, so the minimap must not rotate }--
-		if GetCVar("rotateMinimap") == "1" then
+		if not inCombat and GetCVar("rotateMinimap") == "1" then   --{ the CVar waits for the end of the fight }--
 			pc.savedRotate = "1"
 			SetCVar("rotateMinimap", "0")
 		end
@@ -524,7 +524,7 @@ function addonTab.ApplyRegionState()
 			Minimap:EnableMouseWheel(true)
 			Minimap:SetMaskTexture("Interface\\ChatFrame\\ChatFrameBackground")
 		end
-		if pc.savedRotate then
+		if not inCombat and pc.savedRotate then
 			SetCVar("rotateMinimap", pc.savedRotate)
 			pc.savedRotate = nil
 		end
