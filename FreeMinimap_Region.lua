@@ -482,7 +482,9 @@ local regionWait
 function addonTab.ApplyRegionState()
 	local pc = addonTab.pc
 	if not pc then return end
-	if InCombatLockdown() then   --{ minimap mouse / mask / CVar: after the fight }--
+	--{ minimap mouse / mask: after the fight; the alpha, the region and the CVar stay immediate }--
+	local inCombat = InCombatLockdown() and true or false
+	if inCombat then
 		if not regionWait then
 			regionWait = CreateFrame("Frame")
 			regionWait:SetScript("OnEvent", function(w)
@@ -491,7 +493,6 @@ function addonTab.ApplyRegionState()
 			end)
 		end
 		regionWait:RegisterEvent("PLAYER_REGEN_ENABLED")
-		return
 	end
 	local on = pc.regionEnabled and true or false
 	R:SetShown(on)
@@ -499,9 +500,11 @@ function addonTab.ApplyRegionState()
 	if on and pc.regionOverlay then
 		--{ real minimap on top of the region map }--
 		Minimap:SetAlpha(1)
-		Minimap:EnableMouse(true)
-		Minimap:EnableMouseWheel(true)
-		Minimap:SetMaskTexture(pc.overlayRound and "Interface\\CharacterFrame\\TempPortraitAlphaMask" or "Interface\\ChatFrame\\ChatFrameBackground")
+		if not inCombat then
+			Minimap:EnableMouse(true)
+			Minimap:EnableMouseWheel(true)
+			Minimap:SetMaskTexture(pc.overlayRound and "Interface\\CharacterFrame\\TempPortraitAlphaMask" or "Interface\\ChatFrame\\ChatFrameBackground")
+		end
 		--{ the map art is drawn north-up, so the minimap must not rotate }--
 		if GetCVar("rotateMinimap") == "1" then
 			pc.savedRotate = "1"
@@ -510,13 +513,17 @@ function addonTab.ApplyRegionState()
 	elseif on then
 		--{ region map only, real minimap hidden }--
 		Minimap:SetAlpha(0)
-		Minimap:EnableMouse(false)
-		Minimap:EnableMouseWheel(false)
+		if not inCombat then
+			Minimap:EnableMouse(false)
+			Minimap:EnableMouseWheel(false)
+		end
 	else
 		Minimap:SetAlpha(1)
-		Minimap:EnableMouse(true)
-		Minimap:EnableMouseWheel(true)
-		Minimap:SetMaskTexture("Interface\\ChatFrame\\ChatFrameBackground")
+		if not inCombat then
+			Minimap:EnableMouse(true)
+			Minimap:EnableMouseWheel(true)
+			Minimap:SetMaskTexture("Interface\\ChatFrame\\ChatFrameBackground")
+		end
 		if pc.savedRotate then
 			SetCVar("rotateMinimap", pc.savedRotate)
 			pc.savedRotate = nil

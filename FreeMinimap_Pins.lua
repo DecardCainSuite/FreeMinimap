@@ -434,7 +434,7 @@ function addonTab.PinsDebug()
 				if sx and mx then
 					n = n + 1
 					P("pin %d HBD on minimap %.1f,%.1f  ours %.1f,%.1f (dx %.1f yd, dy %.1f yd)", n,
-						(sx - mx) / le, (sy - my) / le, (last.px - data.x) * last.ppy, (data.y - last.py) * last.ppy,
+						(sx - mx) / (le ~= 0 and le or 1), (sy - my) / (le ~= 0 and le or 1), (last.px - data.x) * last.ppy, (data.y - last.py) * last.ppy,
 						last.px - data.x, data.y - last.py)
 				end
 			end
@@ -457,7 +457,7 @@ end
 --[[ Called by the region map on every layout (FreeMinimap_Region.lua) with the map it centres on,
 	the player's place on it, the screen pixels per yard and the window's size. ]]
 function addonTab.PinsUpdate(mapID, x, y, ppy, cw, ch)
-	if not ppy or not Enabled() then
+	if not ppy or ppy <= 0 or not Enabled() then
 		if used > 0 or next(suppressed) then HideAll() end
 		return
 	end
