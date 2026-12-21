@@ -350,6 +350,8 @@ function addonTab.loader:UI_SCALE_CHANGED() FMM_Square_Timer(); FMM_Resync() end
 function addonTab.loader:DISPLAY_SIZE_CHANGED() FMM_Square_Timer(); FMM_Resync() end
 function addonTab.loader:CVAR_UPDATE(name)
 	if name == "uiScale" or name == "useUiScale" or name == "minimapZoom" or name == "rotateMinimap" or name == "minimapInsideZoom" or name == "minimapOutsideZoom" then FMM_Resync() end
+	--{ the game shows its compass again when the rotate setting changes: hide it again, out of combat }--
+	if name == "rotateMinimap" and not InCombatLockdown() and MinimapCompassTexture then MinimapCompassTexture:Hide() end
 end
 
 function addonTab.loader:PLAYER_ENTERING_WORLD(addonName)

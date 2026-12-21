@@ -61,6 +61,8 @@ function addonTab.ApplyPosition()
 	local k = ratio()
 	local x, y = (tonumber(pc.posX) or 0) / k, (tonumber(pc.posY) or 0) / k
 	local p, rel, rp, ox, oy = MinimapCluster:GetPoint(1)
+	--{ values read from a game frame may be secret: no compare or arithmetic on them, leave the position as it is }--
+	if issecretvalue and (issecretvalue(p) or issecretvalue(rel) or issecretvalue(rp) or issecretvalue(ox) or issecretvalue(oy)) then return end
 	if MinimapCluster:GetNumPoints() == 1 and p == pc.posPoint and rel == UIParent and rp == pc.posPoint
 		and math.abs((ox or 0) - x) < 0.01 and math.abs((oy or 0) - y) < 0.01 then return end
 	MinimapCluster:ClearAllPoints()

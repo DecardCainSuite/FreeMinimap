@@ -1,5 +1,6 @@
 ## Unreleased
 
+- **Audit fixes**: the position is left alone when the game gives a secret anchor point; the quest-track click is refused in combat or with the world map open; the compass is hidden again when the rotate setting changes; the bag re-lays its icons once after several moves in one frame; a diagnostic geometry read is protected.
 - **Compass** (Options > Compass, off by default): a band across the top of the minimap shows N, E, S, W turning with your heading and your heading in degrees; with the region map on, quests and other addons' icons beyond the rectangle get an arrow on its edge pointing to them.
 
 ## Free Minimap 1.8.0
