@@ -550,9 +550,10 @@ local function Hover()
 		local ids = blobQuests[mapID]
 		if ids and f:IsShown() and type(f.UpdateMouseOverTooltip) == "function" then
 			local s = f:GetEffectiveScale()
-			local l, b, w, h = f:GetRect()
+			-- the blob is Blizzard's frame: its rect is read under pcall (a restricted frame refuses the read)
+			local okR, l, b, w, h = pcall(f.GetRect, f)
 			local x, y = cx / s, cy / s
-			if l and w > 0 and h > 0 and x >= l and x <= l + w and y >= b and y <= b + h then
+			if okR and l and w > 0 and h > 0 and x >= l and x <= l + w and y >= b and y <= b + h then
 				local ok, a, n = pcall(f.UpdateMouseOverTooltip, f, (x - l) / w, (b + h - y) / h)
 				local id = ok and QuestFromHit(a, ids)
 				if id then
