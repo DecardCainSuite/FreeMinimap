@@ -277,6 +277,7 @@ end
 --{ icons on the region map: the quest log's (FreeMinimap_Quests.lua) and other addons' (FreeMinimap_Pins.lua); ppy nil = none }--
 local function Pins(id, x, y, ppy)
 	local cw, ch = ClipSize()
+	if addonTab.CompassBegin then addonTab.CompassBegin() end   --{ compass edge arrows (FreeMinimap_Compass.lua) collect the icons beyond the rectangle }--
 	if addonTab.QuestsUpdate then
 		local ok = pcall(addonTab.QuestsUpdate, id, x, y, ppy, cw, ch)
 		if not ok and addonTab.QuestsHide then pcall(addonTab.QuestsHide) end
@@ -285,6 +286,7 @@ local function Pins(id, x, y, ppy)
 		local ok = pcall(addonTab.PinsUpdate, id, x, y, ppy, cw, ch)
 		if not ok and addonTab.PinsHide then pcall(addonTab.PinsHide) end
 	end
+	if addonTab.CompassEnd then pcall(addonTab.CompassEnd) end
 end
 
 --{ 06/12: the player's map is looked up on zone events, not on every layout pass (hot path) }--

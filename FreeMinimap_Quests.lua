@@ -420,8 +420,10 @@ function addonTab.QuestsUpdate(mapID, x, y, ppy, cw, ch)
 			b:ClearAllPoints()
 			b:SetPoint("CENTER", icons, "CENTER", sx, sy)
 			if not b:IsShown() then b:Show() end
-		elseif b:IsShown() then
-			b:Hide()
+		else
+			if b:IsShown() then b:Hide() end
+			--{ beyond the rectangle (and not within the real minimap's radius): the compass draws an arrow on the edge }--
+			if not inside and addonTab.CompassMark then addonTab.CompassMark(sx, sy, halfW, halfH) end
 		end
 	end
 
