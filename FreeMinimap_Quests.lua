@@ -196,6 +196,11 @@ end
 local function Click(self)
 	local q = self.quest
 	if not q then return end
+	--{ watch-list and super-track edits from a click: refused in combat or while the world map is open (taint, and the map owns the list) }--
+	if InCombatLockdown() or (WorldMapFrame and WorldMapFrame:IsShown()) then
+		print("|cffff8a3dFree Minimap|r: track this quest from the quest log when you are out of combat and the map is closed.")
+		return
+	end
 	if C_QuestLog.AddQuestWatch and not (C_QuestLog.GetQuestWatchType and C_QuestLog.GetQuestWatchType(q.id)) then
 		pcall(C_QuestLog.AddQuestWatch, q.id)
 	end
@@ -598,7 +603,8 @@ function addonTab.HoverDiag()
 			local name, f = e[1], e[2]
 			if not f then P(" ", name, "none") else
 				local s = f:GetEffectiveScale()
-				local l, b, w, h = f:GetRect()
+				local okR, l, b, w, h = pcall(f.GetRect, f)
+				if not okR then l = nil end
 				local line = { " ", name, "shown", tostring(f:IsShown()), "alpha", tostring(f:GetAlpha()), "scale", string.format("%.3f", s),
 					"rect", l and string.format("%.0f,%.0f %.0fx%.0f", l, b, w, h) or "nil" }
 				if l and w > 0 and h > 0 then

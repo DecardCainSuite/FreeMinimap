@@ -272,18 +272,26 @@ function addonTab.LayoutBag()
 	laying = false
 end
 
+--{ several moves in one frame lay the bag out once, after the last one (pending flag, as in FreeMinimap_Position) }--
+local layoutQueued = false
+local function LayoutLater()
+	if layoutQueued then return end
+	layoutQueued = true
+	C_Timer.After(0, function() layoutQueued = false; addonTab.LayoutBag() end)
+end
+
 --{ LibDBIcon moves an icon (drag, show/hide): put it back in the grid }--
 local function Hook(button)
 	if type(button) ~= "table" or button.__fmmBag then return end
 	button.__fmmBag = true
 	if button.SetPoint then
 		hooksecurefunc(button, "SetPoint", function(self)
-			if not laying and home[self] then C_Timer.After(0, addonTab.LayoutBag) end
+			if not laying and home[self] then LayoutLater() end
 		end)
 	end
 	--{ an addon shows / hides its icon (Free Hub grouping on / off, an addon's own "minimap button" option) }--
 	if button.HookScript then
-		local function again() if not laying then C_Timer.After(0, addonTab.LayoutBag) end end
+		local function again() if not laying then LayoutLater() end end
 		pcall(button.HookScript, button, "OnShow", again)
 		pcall(button.HookScript, button, "OnHide", again)
 	end
