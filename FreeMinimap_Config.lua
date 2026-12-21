@@ -31,7 +31,7 @@ end
 -- ------------------------------------------------------------ defaults (reset)
 local RESET_KEYS = { "posMode", "width", "height", "scale", "buttonScale", "zoom", "regionEnabled", "regionZoom", "regionOverlay",
                      "overlayRound", "overlayCal", "regionSource", "tileScale", "axisOverride", "regionPins", "regionQuests",
-                     "buttonBag", "bagKeepFree", "bagCorner", "bagColumns" }
+                     "buttonBag", "bagKeepFree", "bagCorner", "bagColumns", "compass", "compassMarks" }
 function ns.ResetDefaults()
     local d, pc = ns.character, ns.pc
     if not (d and pc) then return end
@@ -212,6 +212,10 @@ local function Build()
     c:Section("Quests")
     c:Switch("Quests of the log", function() return Cfg().regionQuests ~= false end, function(v) Set("regionQuests", v and true or false) end)
     c:Hint("Your quests and their areas on the whole region map, as on the world map (the real minimap shows only those within its own radius). Click a quest to track it.")
+    c:Section("Compass")
+    c:Switch("Compass band", function() return Cfg().compass == true end, function(v) Set("compass", v and true or false) end)
+    c:Switch("Arrows to icons beyond the edge", function() return Cfg().compassMarks == true end, function(v) Set("compassMarks", v and true or false) end)
+    c:Hint("A band across the top of the minimap shows N, E, S, W turning with your heading, and your heading in degrees. With the region map on, icons beyond the rectangle (quests, other addons' icons) get an arrow on its edge pointing to them. Both off by default.")
 
     -- ------------------------------------------------ General
     c = kit:Column(pages.general)

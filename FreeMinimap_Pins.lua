@@ -516,6 +516,9 @@ function addonTab.PinsUpdate(mapID, x, y, ppy, cw, ch)
 					local sc = (c.scale and c.scale ~= 0) and c.scale or 1   --{ never divide by a zero scale }--
 					b:SetPoint("CENTER", layer, "CENTER", sx / sc, sy / sc)
 					placed = true
+				elseif addonTab.CompassMark then
+					--{ beyond the rectangle: the compass (FreeMinimap_Compass.lua) draws an arrow on the edge pointing to it }--
+					addonTab.CompassMark(sx, sy, halfW, halfH)
 				end
 			end
 		end

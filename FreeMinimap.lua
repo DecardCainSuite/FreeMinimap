@@ -39,6 +39,8 @@ if not addonTab.character then
 		bagCorner = "BOTTOMLEFT", --{ corner of the rectangle where the bag button sits
 		bagKeepFree = false, --{ the Free suite's own icons stay round the rectangle
 		bagColumns = 6,      --{ icons per row in the bag
+		compass = false,     --{ compass band across the top of the rectangle (FreeMinimap_Compass.lua)
+		compassMarks = false, --{ arrows on the edge of the region map for icons beyond the rectangle
 	}
 end
 
