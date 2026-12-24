@@ -44,6 +44,8 @@ Beyond the real minimap, the region map shows **your quests** (with their object
 | **Quests of the log** | Your quests and their areas on the whole region map; click one to track it. |
 | **Icons of other addons** | Questie, RestedXP, TomTom… icons beyond the real minimap, with their tooltips. |
 | **Real minimap on top** | On or off, disc or square, fine calibration if the two layers don't line up. |
+| **Compass** | N, E, S, W and your heading in degrees in a band across the top; arrows on the edge point to quests and icons beyond the region map. Off by default. |
+| **Button bag** | Every addon icon gathered in a panel, opened by one button in the corner you choose. |
 | **Tile axes** | Automatic; change it only if the terrain looks misplaced. |
 | **Elements around the map** | Zone, coordinates, clock, tracking, calendar, day/night, mail, difficulty, addon compartment and zoom: place each one, scale it, and show it always, on hover or never. |
 | **Profiles** | Each character gets its own profile; switch, copy, export or import them. |
