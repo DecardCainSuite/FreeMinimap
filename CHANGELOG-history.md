@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Minimap 1.9.1
+
+- **Quest areas always outlined**: with the region map on, the areas of quests you have not selected keep their full faint blue outline across the real minimap too (it stopped at its edges, and small areas inside it had none). The selected quest's area stays the bright one.
+
 ## Free Minimap 1.9.0
 
 - **Compass** (Options > Compass, off by default): a band across the top of the minimap shows N, E, S, W turning with your heading and your heading in degrees; with the region map on, quests and other addons' icons beyond the rectangle get an arrow on its edge pointing to them.
