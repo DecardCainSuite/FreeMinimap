@@ -6,8 +6,9 @@
 	(C_QuestLog.GetQuestsOnMap), in the look of the world map's quest icons, and the area of each quest
 	still in progress is drawn as on the world map, with the game's own QuestPOIFrame.
 
-	The quest areas sit under the real minimap (which draws its own inside its disc); the icons are
-	only drawn where the real minimap does not reach.
+	The selected quest's area sits under the real minimap (which draws it itself within its own radius);
+	the other areas are drawn over it, because it does not always show them (see OTHER_LEVEL). The icons
+	are only drawn where the real minimap does not reach.
 	Positions: world yards from C_Map.GetWorldPosFromMapPos (vector = north, west), the player's from
 	the same call on the map the region map is centred on.
 ]]
@@ -252,7 +253,7 @@ end
 	  out #46A0FF, (40,230,40) came out (0,211,0)), so the colours below are stored half-saturated;
 	- on the real minimap the tracked quest's area has a pale #A5D1FF line with a long soft glow (about
 	  37 px at the closest zoom), the other areas a faint lavender line (about (130,155,255) at 45 %).
-	So each zone has two drawn frames: f (the other quests) and f.__focus over it (the tracked quest).
+	So each zone has two drawn frames: f (the other quests) and f.__focus (the tracked quest).
 	Tried before and dropped: the world map's edge (too blue), the minimap ring, fills, halos made of a
 	second frame, "lighting" the tracked area through UpdateMouseOverTooltip (changes nothing). ]]
 local MEDIA = "Interface\\AddOns\\" .. addonName .. "\\Media\\"
@@ -271,6 +272,12 @@ for i, look in ipairs({ TRACKED_LOOK, OTHER_LOOK }) do
 	t:SetTexture(look.texture)
 end
 
+--[[ (24/12) The other quests' areas had no outline within the real minimap's square: they were drawn under it,
+	counting on the game to draw them there, and it only drew the selected quest's (seen in game: faint
+	lines cut at the edges of the square, nothing at all when no quest is selected). Whatever the game shows,
+	our faint line now runs over the real minimap too; its frame takes no mouse. ]]
+local OTHER_LEVEL = 11   --{ over the real minimap (10), under the quest icons and other addons' icons (12) }--
+
 local function MakeBlobFrame(mapID, look, level)
 	local ok, f = pcall(CreateFrame, "QuestPOIFrame", nil, areas)
 	if not ok or not f or type(f.DrawBlob) ~= "function" then return end
@@ -286,10 +293,10 @@ local function MakeBlobFrame(mapID, look, level)
 	return f
 end
 
---{ a zone's areas: f for the other quests, f.__focus over it for the tracked one, f.__probe for the cursor }--
+--{ a zone's areas: f for the other quests (over the real minimap), f.__focus for the tracked one (under it), f.__probe for the cursor }--
 local function NewBlob(mapID)
 	if blobsWork == false then return end
-	local f = MakeBlobFrame(mapID, OTHER_LOOK, areas:GetFrameLevel())
+	local f = MakeBlobFrame(mapID, OTHER_LOOK, OTHER_LEVEL)
 	if not f then blobsWork = false return end
 	blobsWork = true
 	f.__focus = MakeBlobFrame(mapID, TRACKED_LOOK, areas:GetFrameLevel() + 1)
