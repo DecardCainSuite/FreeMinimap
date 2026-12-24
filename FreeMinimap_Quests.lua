@@ -126,11 +126,12 @@ end
 --{ ===================== icons ===================== }--
 --[[ a quest's title and objectives in the tooltip (only = { [objective index] = true }: just those,
 	as the game's own area tooltip shows the objectives of the area under the cursor) ]]
-local function QuestLines(id, complete, only)
+local function QuestLines(id, complete, only, tip)
+	tip = tip or GameTooltip
 	local title = C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(id)
-	GameTooltip:SetText(title or "?", 1, 0.82, 0)
+	tip:SetText(title or "?", 1, 0.82, 0)
 	if complete then
-		GameTooltip:AddLine(_G.QUEST_WATCH_QUEST_READY or "Ready for turn-in", 0.5, 0.95, 0.4)
+		tip:AddLine(_G.QUEST_WATCH_QUEST_READY or "Ready for turn-in", 0.5, 0.95, 0.4)
 		return
 	end
 	--{ the objectives: { text, finished } in order (the modern call first, the quest log's lines otherwise) }--
@@ -176,7 +177,7 @@ local function QuestLines(id, complete, only)
 		for i = 1, n do
 			local text, finished = list[i][1], list[i][2]
 			if (pass == 1 and only and only[i]) or (pass == 2 and not finished) then
-				GameTooltip:AddLine((_G.QUEST_DASH or "- ") .. text, 1, 1, 1, true)
+				tip:AddLine((_G.QUEST_DASH or "- ") .. text, 1, 1, 1, true)
 				shown = shown + 1
 			end
 		end
@@ -507,11 +508,18 @@ R:HookScript("OnHide", function() if #quests > 0 or next(blobQuests) then HideAl
 	of its map, as the world map's quest areas do: UpdateMouseOverTooltip(x, y) with x, y the cursor on
 	the frame (0..1 from its top left) returns the quest (log index on older clients, quest ID on newer
 	ones) and how many of its objectives are there, read with GetTooltipIndex(i).
-	Only while the cursor is over the region map itself (not over an icon, a button or the real minimap,
-	which shows its own tooltip). ]]
+	Only while the cursor is over the region map or the real minimap itself (not over an icon or a button).
+	(24/12) Over the real minimap the game showed nothing for the areas, so they are answered there too, in a
+	tooltip of our own: the game writes the names of its own icons (nodes, people…) in GameTooltip, which is
+	never touched there, and ours steps aside while it is shown. The minimap's mouse is left as it is. ]]
 local HOVER_EVERY = 0.05
 local hover = CreateFrame("Frame", nil, R)
 local hoverWait, hoverShown = 0, nil
+local miniTip             --{ our tooltip over the real minimap }--
+local function MiniTip()
+	miniTip = miniTip or CreateFrame("GameTooltip", "FreeMinimapAreaTooltip", UIParent, "GameTooltipTemplate")
+	return miniTip
+end
 
 local function QuestFromHit(a, ids)
 	if not a then return end
@@ -528,12 +536,14 @@ end
 
 local function HideHover()
 	if hoverShown and GameTooltip:IsOwned(R) then GameTooltip:Hide() end
+	if miniTip and miniTip:IsShown() then miniTip:Hide() end
 	hoverShown = nil
 end
 
+--{ over the map itself: true, and true again when it is the real minimap's part of it }--
 local function OverMapOnly()
 	if not R:IsMouseOver() then return false end
-	if Minimap:IsShown() and (Minimap:GetAlpha() or 1) > 0 and Minimap:IsMouseOver() then return false end
+	local mini = Minimap:IsShown() and (Minimap:GetAlpha() or 1) > 0 and Minimap:IsMouseOver() and true or false
 	local foci = GetMouseFoci and GetMouseFoci() or { GetMouseFocus and GetMouseFocus() }
 	--[[ (21/11, /fmm hdiag) Another addon's see-through layer can be the first frame under the cursor:
 		FastGuildInvite's Wingman puts a frame over the whole screen (TOOLTIP strata) that lets mouse
@@ -541,6 +551,7 @@ local function OverMapOnly()
 		that pass mouse motion through, or that cover the whole screen. ]]
 	local uw, uh = UIParent:GetSize()
 	for _, f in ipairs(foci or {}) do
+		if mini and (f == Minimap or f == Minimap.ZoomHitArea) then return true, true end
 		local through = false
 		if f.GetPropagateMouseMotion then
 			local ok, v = pcall(f.GetPropagateMouseMotion, f)
@@ -550,13 +561,26 @@ local function OverMapOnly()
 			local ok, w, h = pcall(f.GetSize, f)
 			through = ok and w and h and w >= uw * 0.9 and h >= uh * 0.9 or false
 		end
-		if not through then return f == R end
+		if not through then return f == R, mini end
 	end
-	return true
+	return true, mini
 end
 
 local function Hover()
-	if not next(blobQuests) or not OverMapOnly() then HideHover() return end
+	if not next(blobQuests) then HideHover() return end
+	local over, mini = OverMapOnly()
+	if not over then HideHover() return end
+	local tip = mini and MiniTip() or GameTooltip
+	if mini then
+		if GameTooltip:IsShown() and (GameTooltip:NumLines() or 0) > 0 then   --{ an empty one shows nothing }--
+			--{ ours from the tiles (the cursor just came in): closed; any other one, such as a game icon's: it has the place }--
+			local ours = hoverShown and GameTooltip:IsOwned(R)
+			HideHover()
+			if not ours then return end
+		end
+	elseif miniTip and miniTip:IsShown() then
+		HideHover()
+	end
 	local cx, cy = GetCursorPosition()
 	local found, objectives
 	for mapID, f0 in pairs(blobs) do
@@ -587,12 +611,12 @@ local function Hover()
 	end
 	if not found then HideHover() return end
 	local key = found .. ":" .. (objectives and table.concat((function() local t = {} for k in pairs(objectives) do t[#t + 1] = k end table.sort(t) return t end)(), ",") or "*")
-	if hoverShown == key and GameTooltip:IsOwned(R) then return end
+	if hoverShown == key and tip:IsShown() and tip:IsOwned(R) then return end
 	hoverShown = key
-	GameTooltip:SetOwner(R, "ANCHOR_CURSOR_RIGHT", 5, 2)
+	tip:SetOwner(R, "ANCHOR_CURSOR_RIGHT", 5, 2)
 	local complete = C_QuestLog.IsComplete and C_QuestLog.IsComplete(found) or false
-	QuestLines(found, complete, objectives)
-	GameTooltip:Show()
+	QuestLines(found, complete, objectives, tip)
+	tip:Show()
 end
 
 --{ TEMPORARY (21/11): /fmm hdiag, typed with the cursor over an area on the tiles: every step of Hover }--
@@ -637,3 +661,4 @@ hover:SetScript("OnUpdate", function(_, elapsed)
 	if not ok then HideHover() end
 end)
 R:HookScript("OnLeave", function() HideHover() end)
+R:HookScript("OnHide", function() HideHover() end)
