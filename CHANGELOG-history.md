@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Minimap 1.9.3
+
+- **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
+
 ## Free Minimap 1.9.2
 
 - **Quest area tooltip everywhere**: with the region map on, hovering inside a quest's area now shows the quest and its objectives over the real minimap in the middle too, not only around it. The game's own tooltips (nodes, people…) keep priority.
