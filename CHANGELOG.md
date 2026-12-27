@@ -1,3 +1,7 @@
+## Free Minimap 1.10.0
+
+- **Free UI layout**: a new "Free UI" profile starts with the region map closer. The mouse wheel changes it as before.
+
 ## Free Minimap 1.9.3
 
 - **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.

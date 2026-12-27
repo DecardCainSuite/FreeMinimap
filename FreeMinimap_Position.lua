@@ -195,9 +195,12 @@ if LFL and LFL.RegisterApplier then
 	LFL:RegisterApplier(addonName, function(layout)
 		local e = layout["FMM:minimap"]
 		if not e then return end
+		local new = addonTab.profiles and not addonTab.profiles.store.profiles["Free UI"]
 		if addonTab.profiles then addonTab.profiles:Set("Free UI", addonTab.profiles:Current()) end
 		local pc = addonTab.pc
 		if not pc then return end
+		--{ a new profile starts with the region map closer; a later run keeps the zoom the player chose }--
+		if new then pc.tileScale, pc.regionZoom = 0.57, 0.5 end
 		pc.posMode, pc.posPoint, pc.posX, pc.posY = "free", e.point, e.x, e.y
 		if e.w and e.h then pc.width, pc.height = e.w, e.h end
 		pc.scale = 1
