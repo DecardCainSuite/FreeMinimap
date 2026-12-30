@@ -2,6 +2,11 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Minimap 1.10.0
+
+- **Free UI layout**: a new "Free UI" profile starts with the region map closer. The mouse wheel changes it as before.
+- **Drop-down lists in Free Hub**: clicking a line of an open list works again.
+
 ## Free Minimap 1.9.3
 
 - **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
