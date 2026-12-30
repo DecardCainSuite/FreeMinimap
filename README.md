@@ -16,6 +16,9 @@
 <td width="50%" valign="top"><img src="curseforge/images/fmm_4_options.png" alt="Every button in its place"><br><b>Every button in its place</b><br><sub>Clock, tracking, mail, calendar: always shown, on mouseover or hidden, where you want.</sub></td>
 <td width="50%" valign="top"><img src="curseforge/images/fmm_5_region_options.png" alt="Icons, quests and compass"><br><b>Icons, quests and compass</b><br><sub>Other addons&#x27; icons on the whole map, their buttons in one bag, your quests, a compass band.</sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="curseforge/images/fmm_6_quests.png" alt="Your quests, far around you"><br><b>Your quests, far around you</b><br><sub>Quest areas on the whole region map, a compass band, arrows to what is further.</sub></td>
+</tr>
 </table>
 
 **The minimap at the size you want, with the terrain all around you.**

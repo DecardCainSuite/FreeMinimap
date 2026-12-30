@@ -15,6 +15,7 @@
 3. `images/fmm_3_region.png` — **Region map** — The game's terrain tiles fill the whole rectangle; the real minimap sits on top at the same scale.
 4. `images/fmm_4_options.png` — **Every button in its place** — Clock, tracking, mail, calendar: always shown, on mouseover or hidden, where you want.
 5. `images/fmm_5_region_options.png` — **Icons, quests and compass** — Other addons' icons on the whole map, their buttons in one bag, your quests, a compass band.
+6. `images/fmm_6_quests.png` — **Your quests, far around you** — Quest areas and icons on the whole region map, a compass band, arrows to what is further, addon buttons in one bag.
 
 ---
 
