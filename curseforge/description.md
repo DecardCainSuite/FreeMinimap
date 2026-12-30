@@ -13,8 +13,8 @@
 1. `images/fmm_1_banner.png` — **Free Minimap** — The minimap at any size, with the terrain all around.
 2. `images/fmm_2_shapes.png` — **Any width, any height** — A strip, a big square or a tall column: no upper limit.
 3. `images/fmm_3_region.png` — **Region map** — The game's terrain tiles fill the whole rectangle; the real minimap sits on top at the same scale.
-4. `images/fmm_4_options.png` — **Options** — Size, scale, button size and native zoom.
-5. `images/fmm_5_region_options.png` — **Region map settings** — Tiles or map art, tile scale, disc or square, calibration.
+4. `images/fmm_4_options.png` — **Every button in its place** — Clock, tracking, mail, calendar: always shown, on mouseover or hidden, where you want.
+5. `images/fmm_5_region_options.png` — **Icons, quests and compass** — Other addons' icons on the whole map, their buttons in one bag, your quests, a compass band.
 
 ---
 

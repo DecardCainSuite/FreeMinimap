@@ -13,8 +13,8 @@
 <td width="50%" valign="top"><img src="curseforge/images/fmm_3_region.png" alt="Region map"><br><b>Region map</b><br><sub>The game&#x27;s terrain tiles fill the whole rectangle; the real minimap sits on top at the same scale.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="curseforge/images/fmm_4_options.png" alt="Options"><br><b>Options</b><br><sub>Size, scale, button size and native zoom.</sub></td>
-<td width="50%" valign="top"><img src="curseforge/images/fmm_5_region_options.png" alt="Region map settings"><br><b>Region map settings</b><br><sub>Tiles or map art, tile scale, disc or square, calibration.</sub></td>
+<td width="50%" valign="top"><img src="curseforge/images/fmm_4_options.png" alt="Every button in its place"><br><b>Every button in its place</b><br><sub>Clock, tracking, mail, calendar: always shown, on mouseover or hidden, where you want.</sub></td>
+<td width="50%" valign="top"><img src="curseforge/images/fmm_5_region_options.png" alt="Icons, quests and compass"><br><b>Icons, quests and compass</b><br><sub>Other addons&#x27; icons on the whole map, their buttons in one bag, your quests, a compass band.</sub></td>
 </tr>
 </table>
 
