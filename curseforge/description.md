@@ -23,48 +23,58 @@
 
 # Free Minimap
 
-**The minimap at the size you want, with the terrain all around you.**
+A minimap with the width and height you want. Not just a bigger circle: the terrain around you fills the whole rectangle.
 
-Free Minimap turns the minimap into a rectangle whose width and height you set separately, with no upper limit: a wide strip on an ultrawide screen, a big square, or a tall column next to your chat. Coordinates sit at the top, the clock at the bottom.
+![A wide minimap, with the game's round minimap on top of the terrain](https://raw.githubusercontent.com/DecardCainSuite/FreeMinimap/main/curseforge/page/wide.webp)
 
-## Region map
+The round part in the middle is the real minimap, with its icons, pings and arrow. Everything around it is drawn from the game's own terrain tiles, at the same scale. Zoom with the mouse wheel.
 
-The native minimap only ever shows a few hundred yards around you: making it bigger just magnifies the picture. The **region map** fills the whole rectangle with the game's own minimap terrain tiles, centred on you and north-up, with its own zoom (mouse wheel). Where no tile exists, the world-map illustration is used instead.
+## Any shape
 
-The **real minimap** can stay on top of it, as a disc or a square, at exactly the same scale, so quest icons, the player arrow, gathering nodes and pings stay where they belong.
+A strip, a square, or a tall column down the side of the screen like this one.
 
-Beyond the real minimap, the region map shows **your quests** (with their objectives in the tooltip and the outline of their areas, as on the minimap) and the **icons of other addons**: Questie, RestedXP (next steps included), TomTom, gatherers… every addon using HereBeDragons. Icons that point the way float on the edge of the region map.
+![A tall minimap in Durotar](https://raw.githubusercontent.com/DecardCainSuite/FreeMinimap/main/curseforge/page/tall.webp)
 
-| Setting | What it does |
-|---|---|
-| **Width / Height** | Set separately. Sliders cover the usual range; type any value in the box, there is no upper limit. |
-| **Scale** | Size of the whole minimap. |
-| **Buttons & text** | Size of the buttons and texts around the minimap, independent from its size. |
-| **Native zoom** | 0 (widest) to 5 (closest), remembered per character. |
-| **Region map** | Terrain tiles or map art, tile scale (screen pixels per yard), map art zoom. |
-| **Quests of the log** | Your quests and their areas on the whole region map; click one to track it. |
-| **Icons of other addons** | Questie, RestedXP, TomTom… icons beyond the real minimap, with their tooltips. |
-| **Real minimap on top** | On or off, disc or square, fine calibration if the two layers don't line up. |
-| **Compass** | N, E, S, W and your heading in degrees in a band across the top; arrows on the edge point to quests and icons beyond the region map. Off by default. |
-| **Button bag** | Every addon icon gathered in a panel, opened by one button in the corner you choose. |
-| **Tile axes** | Automatic; change it only if the terrain looks misplaced. |
-| **Elements around the map** | Zone, coordinates, clock, tracking, calendar, day/night, mail, difficulty, addon compartment and zoom: place each one, scale it, and show it always, on hover or never. |
-| **Profiles** | Each character gets its own profile; switch, copy, export or import them. |
+## Quests and other addons
 
-Place the minimap yourself (X / Y, or unlock and drag it, kept safe in combat) or leave it to the game's Edit Mode.
+Your quests and their areas show on the whole map, and so do the icons of Questie, RestedXP and TomTom. If you like, a compass goes across the top and all your addon buttons go in one bag.
 
-## Commands
+![Quest areas, compass and button bag](https://raw.githubusercontent.com/DecardCainSuite/FreeMinimap/main/curseforge/page/quests.webp)
 
-- `/fmm` — options
-- `/fmm region` — region map on / off
-- `/fmm axes 0-8` — tile axes (0 = automatic)
-- `/fmm reset` — back to defaults
+## Clock, mail, tracking...
 
-## Free Hub
+Show each one always, only when you point at the map, or never.
 
-Free Minimap works on its own. With **Free Hub** installed, its options open inside the hub next to the other Free addons, and a single minimap button replaces theirs.
+![Options for the elements around the map](https://raw.githubusercontent.com/DecardCainSuite/FreeMinimap/main/curseforge/page/buttons.webp)
 
-## Credits
+`/fmm` opens the options, `/fmm region` turns the terrain on and off.
 
-- Based on **DejaMinimap** (by Dejablue, Bõb, Ertkal and Eurytus), with permission.
-- Minimap terrain tile data from **OpenMap** (MIT licence).
+Based on DejaMinimap by Dejablue, Bõb, Ertkal and Eurytus, with permission. Terrain tile data from OpenMap (MIT).
+
+## What's new
+
+**1.10.0**
+
+- The Free UI layout starts with a closer view of the terrain
+
+**1.9.2**
+
+- Point anywhere inside a quest area to read its objectives
+- Every quest area keeps its outline, even under the round minimap
+
+**1.9.0**
+
+- Compass, with arrows on the edge for quests that are further away (off by default)
+
+---
+
+Found a bug, or something missing? Tell me in the comments or on [GitHub](https://github.com/DecardCainSuite/FreeMinimap/issues).
+
+Most windows on this page are drawn from the addon's own code, with sample data.
+
+
+## Support my work
+
+I make these addons on my own and they are free. If they are useful to you and you want to help, thank you!
+
+[![Ko-fi](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/kofi.png)](https://ko-fi.com/decardcain)[![PayPal](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/paypal.png)](https://paypal.me/flocautank)
