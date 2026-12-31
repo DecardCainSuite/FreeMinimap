@@ -1,3 +1,7 @@
+## Free Minimap 1.10.1
+
+- **New icon**: the whole Free suite has new icons, one object per addon in the same colours, easier to tell apart in the AddOns list and in Free Hub.
+
 ## Free Minimap 1.10.0
 
 - **Free UI layout**: a new "Free UI" profile starts with the region map closer. The mouse wheel changes it as before.
